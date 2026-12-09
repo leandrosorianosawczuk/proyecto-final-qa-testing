@@ -12,8 +12,11 @@ test("UI-1 carga la pantalla y presenta habitaciones disponibles", async ({ page
 
 test("UI-2 habitacion no disponible no puede seleccionarse", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("R103 · Familiar · Capacidad 4")).toBeVisible();
-  await expect(page.getByText("No disponible")).toBeVisible();
+  const unavailableRoom = page.getByRole("article").filter({
+    hasText: "R103 · Familiar · Capacidad 4"
+  });
+  await expect(unavailableRoom).toBeVisible();
+  await expect(unavailableRoom.getByText("No disponible")).toBeVisible();
   await expect(page.locator("#roomId option[value='R103']")).toHaveCount(0);
 });
 

@@ -13,6 +13,8 @@ El workflow `.github/workflows/ci.yml` corre en PR hacia `main` y push a `main`.
 8. Smoke k6 via contenedor local.
 9. Artifact de reportes/evidencias.
 
+En GitHub Actions el workflow ya inicia Reserva360, por lo que Playwright reutiliza ese servidor (`CI=true`). Fuera de CI, Playwright inicia y detiene su propia instancia.
+
 ## Quality Gates
 Cualquier fallo de integracion, contrato, UI o threshold smoke detiene el workflow. No hay despliegue automatico; el pipeline solo lee contenido y publica artifacts.
 

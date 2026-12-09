@@ -13,7 +13,7 @@ module.exports = defineConfig({
   webServer: {
     command: "npm start",
     url: "http://localhost:3000/api/health",
-    reuseExistingServer: false,
+    reuseExistingServer: Boolean(process.env.CI),
     timeout: 120000
   }
 });
