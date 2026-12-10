@@ -27,7 +27,7 @@ Las suites obligatorias locales estan implementadas y pasan. Smoke, Load, Stress
 - PASS: `npm run test:contract` 5/5.
 - PASS: `npm run test:ui` 5/5.
 - PASS: smoke k6 local con todos los thresholds.
-- NOT RUN: workflow GitHub remoto.
+- PASS: workflow GitHub remoto.
 - PASS: Load con transport_failure 0.00%; 7248 checks.
 - PASS: Stress y Spike.
 
