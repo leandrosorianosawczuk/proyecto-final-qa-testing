@@ -29,7 +29,7 @@ test("UI-3 completa una reserva valida y recibe confirmacion", async ({ page }) 
   await expect(page.locator("#message")).toContainText("Reserva ");
   await expect(page.locator("#message")).toContainText("confirmada correctamente");
 });
-
+// Comment
 test("UI-4 solicitud incompleta muestra validacion comprensible", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Nombre del huésped").fill("");
